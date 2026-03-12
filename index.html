@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🏠 Home Improvement Assistant</title>
+
+<style>
+body {
+  font-family: Arial;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+#chatbox {
+  height: 400px;
+  overflow-y: scroll;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.user {
+  color: #1a56db;
+  margin: 8px 0;
+}
+
+.bot {
+  color: #047857;
+  margin: 8px 0;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 16px;
+  background: #F97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🏠 Home Improvement Assistant</h2>
+<p>Ask me anything about home repairs & DIY!</p>
+
+<div id="chatbox"></div>
+
+<input id="msg" placeholder="Ask a question..." />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+async function sendMessage() {
+
+  const msg = document.getElementById('msg').value;
+
+  addMessage('You: ' + msg, 'user');
+
+  document.getElementById('msg').value = '';
+
+  const res = await fetch('/chat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      message: msg
+    })
+  });
+
+  const data = await res.json();
+
+  addMessage('🤖 ' + data.reply, 'bot');
+}
+
+function addMessage(text, cls) {
+
+  const div = document.createElement('div');
+
+  div.className = cls;
+
+  div.textContent = text;
+
+  document.getElementById('chatbox').appendChild(div);
+
+}
+
+</script>
+
+</body>
+</html>

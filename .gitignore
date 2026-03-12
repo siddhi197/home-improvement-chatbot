@@ -1,0 +1,3 @@
+.env            # This keeps your API key secret
+__pycache__/    # Ignore auto-generated Python cache files
+*.pyc           # Ignore compiled Python files
