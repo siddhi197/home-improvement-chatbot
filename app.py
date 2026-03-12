@@ -36,7 +36,7 @@ def chat():
 
 @app.route("/")
 def index():
-    return send_from_directory(".", "index.html")
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), 'index.html')
 
 
 if __name__ == "__main__":
